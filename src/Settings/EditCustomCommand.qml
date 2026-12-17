@@ -1,0 +1,208 @@
+/*
+ * SPDX-FileCopyrightText: 2021 George Florea Bănuș <georgefb899@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+
+import org.kde.ki18n
+import org.kde.kirigami as Kirigami
+
+import org.kde.flownexplayer
+
+SettingsBasePage {
+    id: root
+
+    property string settingsPath: "qrc:/qt/qml/org/kde/flownexplayer/settings"
+    property string command: ""
+    property string osdMessage: ""
+    property string type: "shortcut"
+    property string commandId: ""
+    property int index: -1
+    property int mode: EditCustomCommand.Mode.Create
+
+    enum Mode {
+        Create = 0,
+        Edit
+    }
+
+    function loadCustomCommandsPage() : void {
+        const appWindow = ApplicationWindow.window as Kirigami.ApplicationWindow
+        appWindow.pageStack.goBack()
+    }
+
+    Action {
+        shortcut: "esc"
+        onTriggered: root.loadCustomCommandsPage()
+    }
+
+    GridLayout {
+        columns: 2
+
+        Label {
+            text: KI18n.i18nc("@label:textbox", "Command")
+            Layout.alignment: Qt.AlignRight
+        }
+
+        RowLayout {
+            TextField {
+                id: commandTextField
+
+                text: root.command
+                placeholderText: "add volume +10"
+                Layout.fillWidth: true
+                Component.onCompleted: forceActiveFocus()
+            }
+
+            ToolTipButton {
+                toolTipText: KI18n.i18nc("@info:tooltip",
+                                   "What mpv command to run, " +
+                                   "see <a href=\"https://mpv.io/manual/stable/#list-of-input-commands\">MPV Commands</a> " +
+                                   "for a list of available commands.<br>" +
+                                   "Not all commands will work as some are specific for mpv.<br>" +
+                                   "Most useful are the commands to manipulate properties, " +
+                                   "like <strong>set</strong>, <strong>add</strong>, <strong>cycle</strong>.<br>" +
+                                   "<strong>set</strong>: sets the value of a property <strong>set volume-max 150</strong>.<br>" +
+                                   "<strong>add</strong>: increases/decreases the value of a property <strong>add volume 15</strong>, " +
+                                   "increases volume by 15. To decrease the value use <strong>add volume -15</strong>.<br>" +
+                                   "<strong>cycle</strong>: cycle through the values of a property <strong>cycle aid up</strong>.")
+                toolTipWidth: 450
+
+                Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+            }
+        }
+
+        Label {
+            text: KI18n.i18nc("@label:textbox", "OSD Message")
+            Layout.alignment: Qt.AlignRight
+        }
+
+        RowLayout {
+            TextField {
+                id: osdMessageTextField
+
+                text: root.osdMessage
+                enabled: (typeGroup.checkedButton as CommandRadioButton).optionName === "shortcut"
+                placeholderText: KI18n.i18nc("placeholder text; %1 is an example of how to display an mpv property", "Filename: %1", "${filename}")
+                Layout.fillWidth: true
+            }
+
+            ToolTipButton {
+                toolTipText: KI18n.i18nc("@info:tooltip",
+                                   "An OSD message to display when triggering an action type custom command.<br>" +
+                                   "Use ${property_name} to display the value of a property <strong>Volume: ${volume}</strong>")
+                toolTipWidth: 450
+
+                Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+            }
+        }
+
+        Label {
+            text: KI18n.i18nc("@label", "Type")
+            visible: root.mode === EditCustomCommand.Mode.Create
+            Layout.alignment: Qt.AlignRight | Qt.AlignTop
+        }
+
+        ButtonGroup {
+            id: typeGroup
+
+            buttons: typeGroupItems.children
+        }
+
+        Column {
+            id: typeGroupItems
+
+            spacing: Kirigami.Units.largeSpacing
+            visible: root.mode === EditCustomCommand.Mode.Create
+
+            CommandRadioButton {
+                optionName: "shortcut"
+
+                checked: optionName === root.type
+                text: KI18n.i18nc("@option:radio", "Keyboard shortcut")
+                ToolTip.text: KI18n.i18nc("@info:tooltip", "The command will be triggered with a shortcut. The shortcut can be set after saving.")
+                ToolTip.visible: hovered
+                ToolTip.delay: 700
+            }
+
+            CommandRadioButton {
+                optionName: "startup"
+
+                checked: optionName === root.type
+                text: KI18n.i18nc("@option:radio", "Run at startup")
+                ToolTip.text: KI18n.i18nc("@info:tooltip", "The command will be run at application startup.")
+                ToolTip.visible: hovered
+                ToolTip.delay: 700
+            }
+        }
+    }
+
+    footer: ToolBar {
+        RowLayout {
+            anchors.fill: parent
+
+            ToolButton {
+                text: KI18n.i18nc("@action:intoolbar", "Delete")
+                icon.name: "delete"
+                visible: root.mode === EditCustomCommand.Mode.Edit
+                onClicked: {
+                    Models.customCommandsModel.deleteCustomCommand(root.commandId, root.index)
+                    root.loadCustomCommandsPage()
+                }
+            }
+
+            Item {
+
+                Layout.fillWidth: true
+            }
+
+            ToolButton {
+                text: KI18n.i18nc("@action:intoolbar", "Cancel")
+                icon.name: "dialog-cancel"
+                onClicked: root.loadCustomCommandsPage()
+                Layout.alignment: Qt.AlignRight
+            }
+
+            ToolButton {
+                text: KI18n.i18nc("@action:intoolbar", "&Save")
+                icon.name: "document-save"
+                enabled: commandTextField.text !== ""
+                onClicked: saveCustomCommand()
+
+                Layout.alignment: Qt.AlignRight
+
+                function saveCustomCommand() : void {
+                    if (commandTextField.text === "") {
+                        return
+                    }
+                    const button = typeGroup.checkedButton as CommandRadioButton
+                    const optionName = button.optionName
+                    switch (root.mode) {
+                    case EditCustomCommand.Mode.Create:
+                        // save new command to config file
+                        Models.customCommandsModel.saveCustomCommand(commandTextField.text,
+                                                              osdMessageTextField.text,
+                                                              optionName)
+                        break
+                    case EditCustomCommand.Mode.Edit:
+                        // update existing command
+                        Models.customCommandsModel.editCustomCommand(root.index,
+                                                              commandTextField.text,
+                                                              osdMessageTextField.text,
+                                                              optionName)
+                        break
+                    }
+                    root.loadCustomCommandsPage()
+                }
+
+            }
+        }
+    }
+
+    component CommandRadioButton: RadioButton {
+        required property string optionName
+    }
+}

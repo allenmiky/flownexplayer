@@ -1,0 +1,152 @@
+/*
+ * SPDX-FileCopyrightText: 2023 George Florea Bănuș <georgefb899@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls as QQC2
+import Qt.labs.platform as Platform
+
+import org.kde.kirigami as Kirigami
+
+import org.kde.flownexplayer
+import org.kde.flownexplayer.utilities
+import org.kde.flownexplayer.settings
+
+Loader {
+    id: root
+
+    required property MpvVideo m_mpv
+
+    property bool isShowAnimationRunning: false
+    property bool showGlobalMenu: SystemUtils.platformName() !== "windows"
+                                    && Kirigami.Settings.hasPlatformMenuBar
+                                    && !Kirigami.Settings.isMobile
+
+    clip: true
+    asynchronous: !GeneralSettings.showMenuBar
+    sourceComponent: showGlobalMenu ? globalMenuBarComponent : menuBarComponent
+
+    Component {
+        id: menuBarComponent
+
+        QQC2.MenuBar {
+            hoverEnabled: true
+            padding: 2
+            Kirigami.Theme.colorSet: Kirigami.Theme.Header
+
+            background: Rectangle {
+                color: ThemeResolver.surface
+
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    height: 1
+                    color: ThemeResolver.borderSubtle
+                }
+            }
+
+            FileMenu {}
+            ViewMenu {}
+            PlaybackMenu {}
+            VideoMenu {}
+            SubtitlesMenu {
+                m_mpv: root.m_mpv
+            }
+            AudioMenu {
+                m_mpv: root.m_mpv
+            }
+            SettingsMenu {}
+            HelpMenu {}
+        }
+    }
+
+    Component {
+        id: globalMenuBarComponent
+
+        Platform.MenuBar {
+            GlobalFileMenu {}
+            GlobalViewMenu {}
+            GlobalPlaybackMenu {}
+            GlobalVideoMenu {}
+            GlobalSubtitlesMenu {
+                m_mpv: root.m_mpv
+            }
+            GlobalAudioMenu {
+                m_mpv: root.m_mpv
+            }
+            GlobalSettingsMenu {}
+            GlobalHelpMenu {}
+        }
+    }
+
+    states: [
+        State {
+            name: "hidden"
+            PropertyChanges {
+                root.height: 0
+                root.visible: false
+            }
+        },
+        State {
+            name : "visible"
+            PropertyChanges {
+                root.height: root.implicitHeight
+                root.visible: true
+            }
+        }
+    ]
+
+    transitions: [
+        Transition {
+            from: "visible"
+            to: "hidden"
+
+            SequentialAnimation {
+                NumberAnimation {
+                    target: root
+                    property: "height"
+                    duration: Kirigami.Units.shortDuration
+                    easing.type: Easing.Linear
+                }
+                PropertyAction {
+                    target: root
+                    property: "visible"
+                    value: false
+                }
+            }
+        },
+        Transition {
+            from: "hidden"
+            to: "visible"
+
+            SequentialAnimation {
+                PropertyAction {
+                    target: root
+                    property: "isShowAnimationRunning"
+                    value: true
+                }
+                PropertyAction {
+                    target: root
+                    property: "visible"
+                    value: true
+                }
+                NumberAnimation {
+                    target: root
+                    property: "height"
+                    duration: Kirigami.Units.shortDuration
+                    easing.type: Easing.Linear
+                }
+                PropertyAction {
+                    target: root
+                    property: "isShowAnimationRunning"
+                    value: false
+                }
+            }
+        }
+    ]
+}
