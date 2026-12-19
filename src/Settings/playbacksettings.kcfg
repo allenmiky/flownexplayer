@@ -46,5 +46,8 @@
     <entry name="PlayOnResume" type="bool">
       <default>true</default>
     </entry>
+    <entry name="SpeedBoostMultiplier" type="double">
+      <default>2.0</default>
+    </entry>
   </group>
 </kcfg>

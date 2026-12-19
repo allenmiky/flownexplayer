@@ -30,18 +30,18 @@ QtObject {
     readonly property color warning: "#FF9800"
     readonly property color success: "#4CAF50"
 
-    // Surfaces
+    // Surfaces - completely flat, no hover/pressed variations
     readonly property color background: "#0F0F0F"
     readonly property color window: "#1E1E1E"
     readonly property color surface: "#1E1E1E"
-    readonly property color surfaceAlt: "#333333"
-    readonly property color surfaceHover: "#2E2E2E"
-    readonly property color surfacePressed: "#181818"
+    readonly property color surfaceAlt: "#1E1E1E"
+    readonly property color surfaceHover: "#1E1E1E"
+    readonly property color surfacePressed: "#1E1E1E"
     readonly property color border: "#000000"
     readonly property color borderSubtle: "#000000"
-    readonly property color sidebar: "#3B3B3B"
-    readonly property color tabInactive: "#2B2B2B"
-    readonly property color tabHover: "#333333"
+    readonly property color sidebar: "#1E1E1E"
+    readonly property color tabInactive: "#1E1E1E"
+    readonly property color tabHover: "#1E1E1E"
 
     // Content
     readonly property color text: "#FFFFFF"
@@ -51,21 +51,21 @@ QtObject {
     readonly property color playlistActiveBlue: "#5FA6E8"
     readonly property color radioBlue: "#4EA3F5"
 
-    // Controls & Menus
+    // Controls & Menus - completely flat
     readonly property color track: "#555555"
-    readonly property color menuBackground: "#444444"
-    readonly property color contextMenuBackground: "#444444"
-    readonly property color menuHoverBackground: "#181818"
+    readonly property color menuBackground: "#3B3B3B"
+    readonly property color contextMenuBackground: "#3B3B3B"
+    readonly property color menuHoverBackground: "#141414"
     readonly property color menuBorderOuter: "#000000"
-    readonly property color menuBorderInner: "#585858"
-    readonly property color menuSeparatorDark: "#282828"
-    readonly property color menuSeparatorLight: "#525252"
-    readonly property color checkboxFill: "#262626"
-    readonly property color checkboxBorder: "#555555"
-    readonly property color buttonSurface: "#424242"
-    readonly property color buttonHover: "#505050"
-    readonly property color buttonPressed: "#2A2A2A"
-    readonly property color buttonBorder: "#222222"
+    readonly property color menuBorderInner: "#000000"
+    readonly property color menuSeparatorDark: "#000000"
+    readonly property color menuSeparatorLight: "#000000"
+    readonly property color checkboxFill: "#1E1E1E"
+    readonly property color checkboxBorder: "#000000"
+    readonly property color buttonSurface: "#1E1E1E"
+    readonly property color buttonHover: "#1E1E1E"
+    readonly property color buttonPressed: "#1E1E1E"
+    readonly property color buttonBorder: "#000000"
 
     // Overlays
     readonly property color osdBackground: "#F21E1E1E"

@@ -7,6 +7,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
 
@@ -66,10 +67,10 @@ Loader {
 
         property string settingsPath: "qrc:/qt/qml/org/kde/flownexplayer/settings"
 
-        width: 800
-        height: 600
-        minimumWidth: 750
-        minimumHeight: 400
+        width: 860
+        height: 620
+        minimumWidth: 720
+        minimumHeight: 420
         title: KI18n.i18nc("@title:window", "Settings")
         color: ThemeResolver.gray900
         transientParent: null
@@ -211,9 +212,9 @@ Loader {
                 ]
 
                 anchors.fill: parent
-                anchors.topMargin: 6
-                anchors.bottomMargin: 6
-                spacing: 2
+                anchors.topMargin: 8
+                anchors.bottomMargin: 8
+                spacing: 1
                 model: pages
                 delegate: ItemDelegate {
                     id: delegate
@@ -224,9 +225,9 @@ Loader {
                     width: settingsPagesList.width
                     action: delegate.modelData
                     highlighted: delegate.index === ListView.view.currentIndex
-                    implicitHeight: 32
+                    implicitHeight: 30
                     hoverEnabled: true
-                    leftPadding: 12
+                    leftPadding: 14
                     rightPadding: 10
                     background: Rectangle {
                         anchors.fill: parent
@@ -234,8 +235,8 @@ Loader {
                         anchors.rightMargin: 6
                         radius: FlownexPlayerTheme.smallRadius
                         color: delegate.highlighted
-                               ? Qt.alpha(FlownexPlayerTheme.accent, 0.22)
-                               : (delegate.hovered ? FlownexPlayerTheme.surfaceHover : "transparent")
+                               ? FlownexPlayerTheme.accent
+                               : (delegate.hovered ? FlownexPlayerTheme.gray800 : "transparent")
 
                         Rectangle {
                             visible: delegate.highlighted
@@ -244,7 +245,26 @@ Loader {
                             width: 2
                             height: parent.height - 10
                             radius: 1
-                            color: FlownexPlayerTheme.accent
+                            color: delegate.highlighted ? FlownexPlayerTheme.black : FlownexPlayerTheme.accent
+                        }
+                    }
+
+                    contentItem: RowLayout {
+                        spacing: 9
+
+                        Kirigami.Icon {
+                            source: delegate.action.icon.name
+                            implicitWidth: 16
+                            implicitHeight: 16
+                            color: delegate.highlighted ? FlownexPlayerTheme.black : FlownexPlayerTheme.muted
+                        }
+
+                        Label {
+                            text: delegate.action.text
+                            color: delegate.highlighted ? FlownexPlayerTheme.black : FlownexPlayerTheme.white
+                            font.pixelSize: 13
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
                         }
                     }
                 }
@@ -267,7 +287,7 @@ Loader {
 
         Component.onCompleted: {
             FlownexPlayerApp.setupEventFilter(settingsWindow)
-            pageStack.columnView.columnWidth = Kirigami.Units.gridUnit * 15
+            pageStack.columnView.columnWidth = 190
         }
 
         Shortcut {

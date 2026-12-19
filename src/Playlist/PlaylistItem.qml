@@ -18,7 +18,7 @@ PlaylistItemDelegate {
 
     property real dragHandleWidth: 16
 
-    implicitHeight: 24
+    implicitHeight: 20
 
     contentItem: Item {
         width: root.width

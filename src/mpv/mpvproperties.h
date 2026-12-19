@@ -110,6 +110,9 @@ public:
     Q_PROPERTY(QString SubtitleScale MEMBER SubtitleScale CONSTANT)
     const QString SubtitleScale{u"sub-scale"_s};
 
+    Q_PROPERTY(QString SubtitlePosition MEMBER SubtitlePosition CONSTANT)
+    const QString SubtitlePosition{u"sub-pos"_s};
+
     Q_PROPERTY(QString SubtitleFilePaths MEMBER SubtitleFilePaths CONSTANT)
     const QString SubtitleFilePaths{u"sub-file-paths"_s};
 
@@ -220,6 +223,15 @@ public:
 
     Q_PROPERTY(QString Saturation MEMBER Saturation CONSTANT)
     const QString Saturation{u"saturation"_s};
+
+    Q_PROPERTY(QString Hue MEMBER Hue CONSTANT)
+    const QString Hue{u"hue"_s};
+
+    Q_PROPERTY(QString VideoRotate MEMBER VideoRotate CONSTANT)
+    const QString VideoRotate{u"video-rotate"_s};
+
+    Q_PROPERTY(QString AudioFilters MEMBER AudioFilters CONSTANT)
+    const QString AudioFilters{u"af"_s};
 
     Q_PROPERTY(QString Terminal MEMBER Terminal CONSTANT)
     const QString Terminal{u"terminal"_s};

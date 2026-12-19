@@ -540,6 +540,14 @@ ActionsModel::ActionsModel(QObject *parent)
     action.description = QString{};
     m_actions << action;
 
+    action.name = u"toggleControlPanelAction"_s;
+    action.text = i18nc("@action", "Control Panel");
+    action.iconName = u"configure"_s;
+    action.defaultShortcut = Qt::Key_F7;
+    action.shortcut = getShortcut(action.name, action.defaultShortcut);
+    action.description = QString{};
+    m_actions << action;
+
     action.name = u"toggleTranscriptAction"_s;
     action.text = i18nc("@action", "Toggle Transcript Panel");
     action.iconName = u""_s;

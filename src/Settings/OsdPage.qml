@@ -40,6 +40,9 @@ SettingsBasePage {
         }
 
         Kirigami.ListSectionHeader {
+            font.pixelSize: 13
+            Layout.topMargin: 6
+            Layout.bottomMargin: 0
             text: KI18n.i18nc("@title", "Choose when to show osd")
             Layout.columnSpan: 2
             Layout.fillWidth: true

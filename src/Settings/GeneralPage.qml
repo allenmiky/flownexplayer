@@ -22,6 +22,8 @@ SettingsBasePage {
         id: content
 
         columns: 2
+        columnSpacing: 12
+        rowSpacing: 4
 
         Label {
             text: KI18n.i18nc("@label:spinbox", "Maximum recent files")
@@ -105,6 +107,9 @@ SettingsBasePage {
 
 
         Kirigami.ListSectionHeader {
+            font.pixelSize: 13
+            Layout.topMargin: 6
+            Layout.bottomMargin: 0
             text: KI18n.i18nc("@title", "Interface")
             Layout.columnSpan: 2
             Layout.fillWidth: true

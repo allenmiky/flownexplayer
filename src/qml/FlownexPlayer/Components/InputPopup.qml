@@ -28,18 +28,10 @@ Popup {
     rightPadding: 16
 
     background: Rectangle {
-        color: ThemeResolver.gray900
+        color: ThemeResolver.menuBackground
         radius: 0
         border.width: 1
-        border.color: ThemeResolver.black
-
-        Rectangle {
-            anchors.fill: parent
-            anchors.margins: 1
-            color: "transparent"
-            border.width: 1
-            border.color: ThemeResolver.menuBorderInner
-        }
+        border.color: ThemeResolver.menuBorderOuter
     }
 
     enter: Transition {
@@ -96,14 +88,14 @@ Popup {
             leftPadding: 10
             rightPadding: 10
             color: ThemeResolver.white
-            placeholderTextColor: ThemeResolver.black600
+            placeholderTextColor: ThemeResolver.textMuted
             selectionColor: ThemeResolver.accent
             selectedTextColor: ThemeResolver.black
             background: Rectangle {
-                color: "#121212"
+                color: ThemeResolver.surface
                 radius: ThemeResolver.smallRadius
                 border.width: 1
-                border.color: textField.activeFocus ? ThemeResolver.accent : "#2A2A2A"
+                border.color: textField.activeFocus ? ThemeResolver.accent : ThemeResolver.border
             }
 
             Keys.onPressed: function(event) {

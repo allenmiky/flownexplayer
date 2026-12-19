@@ -144,6 +144,7 @@ Q_SIGNALS:
     void toggleMenuBarAction();
     void toggleHeaderAction();
     void togglePlaylistAction();
+    void toggleControlPanelAction();
     void toggleTranscriptAction();
     void videoPanXLeftAction();
     void videoPanXRightAction();

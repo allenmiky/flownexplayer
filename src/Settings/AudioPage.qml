@@ -21,6 +21,8 @@ SettingsBasePage {
         id: content
 
         columns: 2
+        columnSpacing: 12
+        rowSpacing: 4
 
         Label {
             text: KI18n.i18nc("@label:textbox", "Preferred language")
@@ -106,6 +108,9 @@ SettingsBasePage {
         // Replay Gain
         // See: https://mpv.io/manual/stable/#options-replaygain
         Kirigami.ListSectionHeader {
+            font.pixelSize: 13
+            Layout.topMargin: 6
+            Layout.bottomMargin: 0
             text: KI18n.i18nc("@title", "Replay gain")
             Layout.columnSpan: 2
             Layout.fillWidth: true

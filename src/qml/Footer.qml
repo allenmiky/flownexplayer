@@ -407,10 +407,10 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: FlownexPlayerApp.actions.configureAction.trigger()
+                            onClicked: FlownexPlayerApp.actions.toggleControlPanelAction.trigger()
                         }
 
-                        ToolTip.text: KI18n.i18nc("@info:tooltip", "Settings")
+                        ToolTip.text: KI18n.i18nc("@info:tooltip", "Control Panel")
                         ToolTip.delay: FlownexPlayerApp.isAltKeyPressed ? 0 : Kirigami.Units.toolTipDelay
                         ToolTip.visible: settingsMouseArea.containsMouse
                                          && (GeneralSettings.showExplanatoryToolTips || FlownexPlayerApp.isAltKeyPressed)

@@ -314,24 +314,22 @@ ToolBar {
                 color: ThemeResolver.black
             }
 
-            Item { Layout.preferredWidth: 10; Layout.fillHeight: true }
+            Item { Layout.preferredWidth: 7; Layout.fillHeight: true }
 
             HeaderButton {
                 iconSource: "qrc:/flownex-icons/pin_down.svg"
-                iconWidth: 11
-                iconHeight: 16
-                horizontalPadding: 8
+                iconWidth: 10
+                iconHeight: 12
+                horizontalPadding: 6
                 active: root.pinned
                 onClicked: root.togglePin()
             }
 
-            Item { Layout.preferredWidth: 10; Layout.fillHeight: true }
-
             HeaderButton {
                 iconSource: "qrc:/flownex-icons/minimize.svg"
-                iconWidth: 11
-                iconHeight: 3
-                horizontalPadding: 8
+                iconWidth: 9
+                iconHeight: 2
+                horizontalPadding: 6
                 onClicked: {
                     const appWindow = root.Window.window
                     if (appWindow) {
@@ -340,33 +338,27 @@ ToolBar {
                 }
             }
 
-            Item { Layout.preferredWidth: 10; Layout.fillHeight: true }
-
             HeaderButton {
                 iconSource: "qrc:/flownex-icons/maximize.svg"
-                iconWidth: 14
-                iconHeight: 13
-                horizontalPadding: 8
+                iconWidth: 10
+                iconHeight: 10
+                horizontalPadding: 6
                 onClicked: root.toggleMaximize()
             }
 
-            Item { Layout.preferredWidth: 10; Layout.fillHeight: true }
-
             HeaderButton {
                 iconSource: "qrc:/flownex-icons/fullscreen.svg"
-                iconWidth: 12
-                iconHeight: 11
-                horizontalPadding: 0
+                iconWidth: 10
+                iconHeight: 10
+                horizontalPadding: 6
                 onClicked: FlownexPlayerApp.actions.toggleFullscreenAction.trigger()
             }
 
-            Item { Layout.preferredWidth: 10; Layout.fillHeight: true }
-
             HeaderButton {
                 iconSource: "qrc:/flownex-icons/close.svg"
-                iconWidth: 11
-                iconHeight: 11
-                horizontalPadding: 8
+                iconWidth: 9
+                iconHeight: 9
+                horizontalPadding: 6
                 onClicked: {
                     const appWindow = root.Window.window
                     if (appWindow) {
@@ -375,7 +367,7 @@ ToolBar {
                 }
             }
 
-            Item { Layout.preferredWidth: 9; Layout.fillHeight: true }
+            Item { Layout.preferredWidth: 6; Layout.fillHeight: true }
         }
     }
 
@@ -488,6 +480,7 @@ ToolBar {
             checkable: true
             checked: root.playlistOpen
         }
+        FlatMenuItem { action: FlownexPlayerApp.actions.toggleControlPanelAction }
         FlatMenuItem {
             action: FlownexPlayerApp.actions.toggleFullscreenAction
             checkable: true

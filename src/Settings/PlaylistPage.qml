@@ -21,6 +21,8 @@ SettingsBasePage {
         id: content
 
         columns: 2
+        columnSpacing: 12
+        rowSpacing: 4
 
         Label {
             text: KI18n.i18nc("@label:listbox", "Position")

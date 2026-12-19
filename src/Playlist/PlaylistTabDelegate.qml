@@ -192,7 +192,7 @@ TabButton {
             text: root.index === 0
                       ? KI18n.i18nc("@label:title name of default playlist tab", "Default")
                       : root.name
-            font.pixelSize: 12
+            font.pixelSize: 11
             elide: Text.ElideRight
             color: root.checked
                    ? FlownexPlayerTheme.white

@@ -29,26 +29,14 @@ MpvItem {
     property alias mouseY: mouseArea.mouseY
     property bool isRemoteUrl: typeof currentUrl.toString() === "string" && currentUrl.toString().startsWith("http")
 
+    property real savedPlaybackSpeed: 1.0
+    property bool speedBoostActive: false
+    property string pendingClickAction: ""
+
     signal mousePositionChanged(double x, double y)
     signal openPlaylist()
     signal closePlaylist()
     signal filesDropped(list<url> urls, int mode)
-
-    onPlaybackStateChanged: {
-        switch(playbackState) {
-        case MpvItem.PlaybackState.Stopped:
-            loadingIndicator.play = false
-            break
-        case MpvItem.PlaybackState.Playing:
-            loadingIndicator.play = false
-            break
-        case MpvItem.PlaybackState.Loading:
-            if (root.isRemoteUrl) {
-                loadingIndicator.play = true
-            }
-            break
-        }
-    }
 
     onPlayNext: { FlownexPlayerApp.actions.playNextAction.trigger() }
     onPlayPrevious: { FlownexPlayerApp.actions.playPreviousAction.trigger() }
@@ -110,6 +98,12 @@ MpvItem {
             }
         }
 
+        onContainsMouseChanged: {
+            if (!containsMouse && pressed && root.speedBoostActive) {
+                root.deactivateSpeedBoost()
+            }
+        }
+
         onWheel: function(wheel) {
             const model = Models.mouseActionsModel
             let actionName
@@ -142,7 +136,13 @@ MpvItem {
                 actionName = model.getAction(Qt.BackButton, modifier)
             }
 
-            if (actionName) {
+            // For left button, defer action trigger to distinguish click vs long press
+            if (mouse.button === Qt.LeftButton && actionName) {
+                root.pendingClickAction = actionName
+                clickTimer.start()
+                speedBoostTimer.start()
+            } else if (actionName) {
+                // Other buttons: trigger immediately
                 FlownexPlayerApp.actions[actionName].trigger()
             }
         }
@@ -166,6 +166,121 @@ MpvItem {
 
             if (actionName) {
                 FlownexPlayerApp.actions[actionName].trigger()
+            }
+        }
+
+        onReleased: function(mouse) {
+            if (mouse.button === Qt.LeftButton) {
+                clickTimer.stop()
+                speedBoostTimer.stop()
+
+                if (root.pendingClickAction && !root.speedBoostActive) {
+                    // Quick click - trigger the action
+                    FlownexPlayerApp.actions[root.pendingClickAction].trigger()
+                }
+                root.pendingClickAction = ""
+
+                if (root.speedBoostActive) {
+                    deactivateSpeedBoost()
+                }
+            }
+        }
+    }
+
+    Timer {
+        id: speedBoostTimer
+        interval: 300
+        repeat: false
+        onTriggered: {
+            if (mouseArea.pressed && mouseArea.containsMouse) {
+                activateSpeedBoost()
+            }
+        }
+    }
+
+    Timer {
+        id: clickTimer
+        interval: 200
+        repeat: false
+        onTriggered: {
+            // Click timer fired - this is a long press, not a click
+            // Clear pending action so it won't trigger on release
+            root.pendingClickAction = ""
+        }
+    }
+
+    function activateSpeedBoost() {
+        if (root.playbackState !== MpvItem.PlaybackState.Playing) {
+            return
+        }
+        root.savedPlaybackSpeed = root.playbackSpeed
+        root.setPlaybackSpeed(PlaybackSettings.speedBoostMultiplier)
+        root.speedBoostActive = true
+    }
+
+    function deactivateSpeedBoost() {
+        if (root.speedBoostActive) {
+            root.setPlaybackSpeed(root.savedPlaybackSpeed)
+            root.speedBoostActive = false
+        }
+    }
+
+    // Deactivate speed boost when playback stops/pauses
+    onPlaybackStateChanged: {
+        if (playbackState !== MpvItem.PlaybackState.Playing && speedBoostActive) {
+            deactivateSpeedBoost()
+        }
+        switch(playbackState) {
+        case MpvItem.PlaybackState.Stopped:
+            loadingIndicator.play = false
+            break
+        case MpvItem.PlaybackState.Playing:
+            loadingIndicator.play = false
+            break
+        case MpvItem.PlaybackState.Loading:
+            if (root.isRemoteUrl) {
+                loadingIndicator.play = true
+            }
+            break
+        }
+    }
+
+    Rectangle {
+        id: speedBoostBadge
+
+        visible: root.speedBoostActive
+        width: 72
+        height: 36
+        radius: Kirigami.Units.cornerRadius
+        color: ThemeResolver.accent
+        opacity: 0.9
+
+        anchors {
+            top: parent.top
+            right: parent.right
+            margins: Kirigami.Units.largeSpacing
+        }
+
+        Behavior on opacity {
+            NumberAnimation { duration: 150; easing.type: Easing.OutQuad }
+        }
+
+        Label {
+            anchors.centerIn: parent
+            text: PlaybackSettings.speedBoostMultiplier.toFixed(1).replace(/\.0$/, "") + "x"
+            font.bold: true
+            font.pixelSize: 18
+            color: ThemeResolver.black
+
+            layer.enabled: true
+            layer.effect: DropShadow {
+                cached: true
+                verticalOffset: 1
+                horizontalOffset: 1
+                color: ThemeResolver.black
+                radius: 4
+                spread: 0.3
+                samples: 16
             }
         }
     }

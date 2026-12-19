@@ -148,6 +148,8 @@ qt_add_qml_module(flownexplayer
         qml/FlownexPlayer/Components/ColorPickerButton.qml
         qml/FlownexPlayer/Components/FlatButton.qml
         qml/FlownexPlayer/Components/FlatCheckBox.qml
+        qml/FlownexPlayer/Components/ControlPanelWindow.qml
+        qml/FlownexPlayer/Components/VerticalControlSlider.qml
         qml/FlownexPlayer/Components/FlatIconButton.qml
         qml/FlownexPlayer/Components/FlatMenu.qml
         qml/FlownexPlayer/Components/FlatMenuItem.qml

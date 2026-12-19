@@ -41,6 +41,7 @@ Item {
     property real alpha: (PlaylistSettings.overlayVideo && !GeneralSettings.compactFlatTheme) ? 0.6 : 1
     property bool hovered: hoverHandler.hovered
     readonly property bool watchedHighlight: !root.isPlaying && (root.isWatched || root.playbackPosition > 0)
+    readonly property color watchedTextColor: ThemeResolver.playlistActiveBlue
 
     height: implicitHeight
     implicitWidth: ListView.view.width
@@ -295,7 +296,7 @@ Item {
                 return ThemeResolver.playlistActiveBlue
             }
             if (root.watchedHighlight) {
-                return Qt.lighter(ThemeResolver.playlistActiveBlue, 1.32)
+                return root.watchedTextColor
             }
             return ThemeResolver.textSecondary
         }
@@ -305,7 +306,7 @@ Item {
             return ThemeResolver.accent
         }
         if (root.watchedHighlight) {
-            return Qt.lighter(ThemeResolver.playlistActiveBlue, 1.32)
+            return root.watchedTextColor
         }
         return ThemeResolver.muted
     }
@@ -343,7 +344,7 @@ Item {
         if (mainWindow.isFullScreen() && PlaylistSettings.bigFontFullscreen) {
             return root.compactTheme ? 16 : 19
         } else {
-            return root.compactTheme ? 12 : 14
+            return 12
         }
     }
 

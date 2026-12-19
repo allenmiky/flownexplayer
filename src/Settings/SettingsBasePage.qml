@@ -15,10 +15,10 @@ Kirigami.ScrollablePage {
     signal save()
 
     globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
-    leftPadding: 16
-    rightPadding: 16
-    topPadding: 8
-    bottomPadding: 8
+    leftPadding: 12
+    rightPadding: 12
+    topPadding: 10
+    bottomPadding: 10
 
     background: Rectangle {
         color: FlownexPlayerTheme.gray900

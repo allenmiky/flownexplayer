@@ -21,6 +21,8 @@ SettingsBasePage {
         id: content
 
         columns: 2
+        columnSpacing: 12
+        rowSpacing: 4
 
         // Seek Small Step
         Label {
@@ -100,6 +102,41 @@ SettingsBasePage {
                 toolTipText: KI18n.i18nc("@info:tooltip seek big step setting",
                                    "How much to seek when triggering the corresponding action. Seek mode is " +
                                    "<a href='https://mpv.io/manual/stable/#command-interface-seek-<target>-[<flags>]'>exact</a>")
+            }
+        }
+
+        // Speed Boost Multiplier
+        Label {
+            text: KI18n.i18nc("@label:spinbox", "Speed boost multiplier")
+            Layout.alignment: Qt.AlignRight
+        }
+
+        RowLayout {
+            SpinBox {
+                id: speedBoostMultiplier
+                editable: true
+                from: 11
+                to: 100
+                stepSize: 1
+                value: Math.round(PlaybackSettings.speedBoostMultiplier * 10)
+
+                textFromValue: function(value, locale) {
+                    return Number(value / 10).toLocaleString(locale, 'f', 1)
+                }
+
+                valueFromText: function(text, locale) {
+                    return Math.round(Number.fromLocaleString(locale, text) * 10)
+                }
+
+                onValueModified: {
+                    PlaybackSettings.speedBoostMultiplier = speedBoostMultiplier.value / 10
+                    PlaybackSettings.save()
+                }
+            }
+
+            ToolTipButton {
+                toolTipText: KI18n.i18nc("@info:tooltip speed boost multiplier setting",
+                                   "Playback speed multiplier when holding left-click on video (YouTube-style).")
             }
         }
 
@@ -212,6 +249,9 @@ SettingsBasePage {
         // ------------------------------------
 
         Kirigami.ListSectionHeader {
+            font.pixelSize: 13
+            Layout.topMargin: 6
+            Layout.bottomMargin: 0
             text: KI18n.i18nc("@title", "Playback position")
             Layout.columnSpan: 2
             Layout.fillWidth: true
@@ -330,6 +370,9 @@ SettingsBasePage {
         // ------------------------------------
 
         Kirigami.ListSectionHeader {
+            font.pixelSize: 13
+            Layout.topMargin: 6
+            Layout.bottomMargin: 0
             text: KI18n.i18nc("@title", "Chapters")
             Layout.columnSpan: 2
             Layout.fillWidth: true
@@ -392,6 +435,9 @@ SettingsBasePage {
         // ------------------------------------
 
         Kirigami.ListSectionHeader {
+            font.pixelSize: 13
+            Layout.topMargin: 6
+            Layout.bottomMargin: 0
             text: KI18n.i18nc("@title", "Youtube-dl")
             Layout.columnSpan: 2
             Layout.fillWidth: true

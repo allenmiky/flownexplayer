@@ -30,6 +30,7 @@ Item {
     signal openFolderDialog()
     signal openSubtitleDialog()
     signal togglePlaylist()
+    signal toggleControlPanel()
     signal toggleTranscript()
 
     Instantiator {
@@ -418,6 +419,10 @@ Item {
 
         function onTogglePlaylistAction() {
             root.togglePlaylist()
+        }
+
+        function onToggleControlPanelAction() {
+            root.toggleControlPanel()
         }
 
         function onToggleTranscriptAction() {

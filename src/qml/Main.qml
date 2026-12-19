@@ -199,6 +199,7 @@ ApplicationWindow {
 
     onClosing: {
         const settingsWindow = settingsLoader.item as Window
+        controlPanelLoader.closeWindow()
         const sortConfigWindow = playlist.advancedSortWindow.item as Kirigami.ApplicationWindow
         settingsWindow?.close()
         sortConfigWindow?.close()
@@ -553,6 +554,12 @@ ApplicationWindow {
         m_mpv: mpv
     }
 
+    ControlPanelWindow {
+        id: controlPanelLoader
+        m_mpv: mpv
+        parentWindow: appWindow
+    }
+
     YouTube {
         id: youtube
     }
@@ -677,6 +684,9 @@ ApplicationWindow {
             } else {
                 playlist.state = "visible"
             }
+        }
+        function onToggleControlPanel() {
+            controlPanelLoader.toggle()
         }
         function onToggleTranscript() {
             transcript.toggle()
