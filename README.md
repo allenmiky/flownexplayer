@@ -14,7 +14,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 FlownexPlayer is an open source media player built with Qt/QML and libmpv.
 
-![FlownexPlayer main window](./data/screenshots/flownexplayer-dark.png)
+![FlownexPlayer main window](./data/screenshots/Screenshot.png)
 For more screnshots go to [FlownexPlayer's website](https://flownexplayer.kde.org)
 
 # Install
